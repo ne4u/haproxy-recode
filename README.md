@@ -418,7 +418,8 @@ an Apple silicon laptop, one run):
 | brotli 11 | 2 MB/s | 421 ms |
 
 zstd 1 to 3 and brotli 4 to 5 are good places to start. HAProxy warns at startup
-about zstd above 15 and brotli above 9: keep those for precompressed files.
+about zstd above 15 and brotli above 9: keep those for precompressed files. One
+call at zstd 22 took more than 100 ms on a small cloud machine.
 
 ### Memory
 
@@ -462,7 +463,8 @@ scripts/test.sh asan tests -n 4
 
 `scripts/build.sh` downloads HAProxy and checks its checksum. The tests start that
 HAProxy with a small server behind it, and compare what a client receives byte by
-byte or pixel by pixel.
+byte or pixel by pixel. Some measure how long a conversion takes: use fewer
+workers (`-n 1`) on a slow or busy machine.
 
 | | |
 | --- | --- |

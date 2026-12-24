@@ -20,5 +20,6 @@ jobs:
       - uses: actions/checkout@v7
       - name: Build HAProxy with the addon
         run: scripts/build.sh ${{ matrix.variant }}
+      # one at a time: some measure how long a conversion takes
       - name: Run the tests
-        run: scripts/test.sh ${{ matrix.variant }} tests -n 2
+        run: scripts/test.sh ${{ matrix.variant }} tests -n 1

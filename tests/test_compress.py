@@ -184,7 +184,8 @@ def test_separate_settings(stack):
 ])
 @pytest.mark.parametrize("mode", ["length", "chunked"])
 def test_levels(stack, ae, lines, mode):
-    s = stack("zstd on\nbrotli on\n" + lines)
+    # the highest ones take longer for one call than HAProxy likes, which is known
+    s = stack("zstd on\nbrotli on\n" + lines, glob="warn-blocked-traffic-after 1s")
     body = text(100000)
     s.page("/", body, mode=mode)
     r = s.get("/", ae)      # plain() refuses a window that browsers would

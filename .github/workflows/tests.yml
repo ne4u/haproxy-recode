@@ -1,0 +1,24 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [plain, asan]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build HAProxy with the addon
+        run: scripts/build.sh ${{ matrix.variant }}
+      - name: Run the tests
+        run: scripts/test.sh ${{ matrix.variant }} tests -n 2
